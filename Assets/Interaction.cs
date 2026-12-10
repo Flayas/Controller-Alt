@@ -18,10 +18,8 @@ public class Interaction : MonoBehaviour
 
         if (Physics.SphereCast(cameraTransform.position, rayon, cameraTransform.forward, out RaycastHit hit, distance, ~0, QueryTriggerInteraction.Collide))
         {
-            Debug.Log("Touché : " + hit.collider.name + " | tag : " + hit.collider.tag);
-
             GameObject cle = TrouverTag(hit.collider.transform, "Cle");
-            GameObject porte = TrouverTag(hit.collider.transform, "Porte");
+            GameObject porteObj = TrouverTag(hit.collider.transform, "Porte");
 
             if (cle != null)
             {
@@ -29,21 +27,22 @@ public class Interaction : MonoBehaviour
                 Destroy(cle);
                 Afficher("Tu as récupéré la clé");
             }
-            else if (porte != null)
+            else if (porteObj != null)
             {
                 if (aLaCle)
-                    porte.SetActive(false);
+                {
+                    Porte porte = porteObj.GetComponentInParent<Porte>();
+                    if (porte != null) porte.Ouvrir();
+                    else Debug.LogWarning("Le script Porte est manquant sur la porte ou son pivot");
+                }
                 else
+                {
                     Afficher("Il te faut la clé");
+                }
             }
-        }
-        else
-        {
-            Debug.Log("Le rayon ne touche rien");
         }
     }
 
-    
     GameObject TrouverTag(Transform t, string tag)
     {
         while (t != null)

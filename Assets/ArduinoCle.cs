@@ -3,9 +3,9 @@ using System.IO.Ports;
 
 public class ArduinoCle : MonoBehaviour
 {
-    public string portCom = "COM3";   // à adapter (voir plus bas)
+    public string portCom = "COM3";   
     public int baud = 9600;
-    public float distanceMax = 20f;   // au-delà, la LED est éteinte
+    public float distanceMax = 20f;   
 
     private SerialPort port;
     private GameObject cle;
@@ -30,9 +30,9 @@ public class ArduinoCle : MonoBehaviour
     {
         if (port == null || !port.IsOpen) return;
 
-        byte niveau = 0; // 0 = LED éteinte
+        byte niveau = 0; 
 
-        // Si la clé existe encore, on calcule la proximité
+       
         if (cle != null)
         {
             float distance = Vector3.Distance(transform.position, cle.transform.position);
@@ -40,7 +40,7 @@ public class ArduinoCle : MonoBehaviour
             niveau = (byte)Mathf.RoundToInt(proximite * 255f);
         }
 
-        // On n'envoie que si la valeur change
+        
         if (niveau != dernierNiveau)
         {
             port.Write(new byte[] { niveau }, 0, 1);

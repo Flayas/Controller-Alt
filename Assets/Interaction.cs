@@ -43,7 +43,7 @@ public class Interaction : MonoBehaviour
         }
     }
 
-    // Remonte les parents jusqu'à trouver un objet avec le tag voulu
+    
     GameObject TrouverTag(Transform t, string tag)
     {
         while (t != null)

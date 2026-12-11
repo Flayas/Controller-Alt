@@ -3,6 +3,7 @@ using UnityEngine;
 // À mettre sur chaque emplacement (avec un Collider en "Is Trigger")
 public class LanternSlot : MonoBehaviour
 {
+    public ArduinoCle arduino;
     public int expectedId;                 // id de la lanterne attendue ici
     public Transform snapPoint;            // position exacte où la lanterne se fixe
     public LanternPuzzleManager manager;
@@ -18,6 +19,8 @@ public class LanternSlot : MonoBehaviour
         current = lantern;
         IsCorrect = lantern.id == expectedId;
         print(IsCorrect);
+        if (IsCorrect)
+            arduino.Envoyer(2, expectedId + 2);
 
         var rb = lantern.GetComponent<Rigidbody>();
         if (rb != null) {  rb.isKinematic = false; rb.linearVelocity = Vector3.zero; }

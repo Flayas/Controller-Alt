@@ -11,7 +11,7 @@ public class ArduinoCle : MonoBehaviour
 
     private SerialPort port;
     private GameObject cle;
-    private byte dernierNiveau = 255;
+    private int dernierNiveau = 255;
     private float prochainEnvoi;
 
     void Start()
@@ -41,38 +41,28 @@ public class ArduinoCle : MonoBehaviour
         if (port == null || !port.IsOpen) return;
         if (Time.time < prochainEnvoi) return;
 
-        byte niveau = 0;
+        int niveau = 0;
         if (cle != null)
         {
             float distance = Vector3.Distance(transform.position, cle.transform.position);
             float proximite = 1f - Mathf.Clamp01(distance / distanceMax);
-            niveau = (byte)Mathf.RoundToInt(proximite * 255f);
+            niveau = Mathf.RoundToInt(proximite * 255f);
         }
 
         if (niveau != dernierNiveau)
         {
-            Envoyer(niveau);
+            Envoyer(1, niveau);
             dernierNiveau = niveau;
             prochainEnvoi = Time.time + intervalleEnvoi;
         }
     }
 
-    void Envoyer(byte valeur)
+    public void Envoyer(int enigme, int valeur)
     {
-        try
-        {
-            port.Write(new byte[] { (byte)'N', valeur }, 0, 1);
-        }
-        catch (System.TimeoutException)
-        {
-            Debug.LogWarning("Timeout d'écriture série");
-            try { port.DiscardOutBuffer(); } catch { }
-        }
-        catch (System.Exception e)
-        {
-            Debug.LogError("Erreur série : " + e.Message);
-            Fermer();
-        }
+        if (port == null || !port.IsOpen) return;
+
+        string commande = "E" + enigme + ";" + valeur;
+        port.WriteLine(commande);
     }
 
     void Fermer()
@@ -87,7 +77,6 @@ public class ArduinoCle : MonoBehaviour
 
     void OnDestroy()
     {
-        if (port != null && port.IsOpen) Envoyer(0);
         Fermer();
     }
 }

@@ -3727,7 +3727,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5ea51e7c2caa14408bc28602c06ba9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LanternSlot
-  expectedId: 2
+  arduino: {fileID: 2111855730}
+  expectedId: 0
   snapPoint: {fileID: 1453510797}
   manager: {fileID: 1188477922}
   current: {fileID: 0}
@@ -4918,6 +4919,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5ea51e7c2caa14408bc28602c06ba9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LanternSlot
+  arduino: {fileID: 2111855730}
   expectedId: 3
   snapPoint: {fileID: 147893128}
   manager: {fileID: 1188477922}
@@ -5294,7 +5296,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c9679f3a55fd0c4bb31e1f26e3ef07c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lantern
-  id: 0
+  id: 2
   isHeld: 0
 --- !u!4 &654884950 stripped
 Transform:
@@ -5944,6 +5946,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5ea51e7c2caa14408bc28602c06ba9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LanternSlot
+  arduino: {fileID: 2111855730}
   expectedId: 1
   snapPoint: {fileID: 1394887731}
   manager: {fileID: 1188477922}
@@ -7098,7 +7101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c9679f3a55fd0c4bb31e1f26e3ef07c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lantern
-  id: 2
+  id: 0
   isHeld: 0
 --- !u!4 &1749211801 stripped
 Transform:
@@ -7393,7 +7396,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5ea51e7c2caa14408bc28602c06ba9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LanternSlot
-  expectedId: 0
+  arduino: {fileID: 2111855730}
+  expectedId: 2
   snapPoint: {fileID: 645292606}
   manager: {fileID: 1188477922}
   current: {fileID: 0}
@@ -7831,7 +7835,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e691f821bba1d542888b1df163de036, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArduinoCle
-  portCom: COM10
+  portCom: COM3
   baud: 9600
   distanceMax: 50
   delaiDemarrage: 2

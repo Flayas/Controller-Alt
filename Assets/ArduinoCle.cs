@@ -61,7 +61,7 @@ public class ArduinoCle : MonoBehaviour
     {
         try
         {
-            port.Write(new byte[] { valeur }, 0, 1);
+            port.Write(new byte[] { (byte)'N', valeur }, 0, 1);
         }
         catch (System.TimeoutException)
         {
